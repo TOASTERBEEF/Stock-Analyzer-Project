@@ -1,0 +1,5 @@
+﻿Build started at 8:04 AM...
+1>------ Build started: Project: LyndonMagdaelProject1, Configuration: Debug Any CPU ------
+1>  LyndonMagdaelProject1 -> C:\1. Programming Stuff\Dev\C#\LyndonMagdaelProject1\bin\Debug\LyndonMagdaelProject1.exe
+========== Build: 1 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========
+========== Build completed at 8:04 AM and took 00.611 seconds ==========
