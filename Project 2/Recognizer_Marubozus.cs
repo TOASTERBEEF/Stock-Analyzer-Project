@@ -15,6 +15,10 @@ namespace LyndonMagdaelProject1
         {
             aSmartCandlestick cs = lscs[0];
 
+            // Guard against malformed candles (zero range produces false positives)
+            if (cs.range <= 0)
+                return false;
+
             // ---- MARUBOZU DEFINITION ----
             //
             // A Marubozu is a candle with:
@@ -36,11 +40,15 @@ namespace LyndonMagdaelProject1
 
             bool largeBody = cs.bodyRange >= cs.range * 0.90m;
 
-            bool isMarubozu = noUpperShadow && noLowerShadow && largeBody;
+            bool bullish = noUpperShadow && noLowerShadow && largeBody && cs.Close > cs.Open;
+            bool bearish = noUpperShadow && noLowerShadow && largeBody && cs.Open > cs.Close;
 
-            return isMarubozu;
+            cs.isMarubozu = bullish || bearish;
+            cs.isBullishMarubozu = bullish;
+            cs.isBearishMarubozu = bearish;
+
+            return cs.isMarubozu;
         }
     }
        
-    }
-
+}
